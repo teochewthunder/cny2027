@@ -8,23 +8,83 @@
 
 			#boardContainer
 			{
-				width: 300px;
-				height: 300px;
+				width: 500px;
+				height: 500px;
 				margin: 0 auto 0 auto;
 			}
 
 			.row
 			{
 				width: 100%;
-				height: 60px;
+				height: 100px;
 			}
 
 			.col
 			{
-				width: 60px;
-				height: 100%;
+				width: 80px;
+				height: 80px;
 				float: left;
 				overflow: visible;
+				padding: 10px;
+			}
+
+			.tile
+			{
+				width: 80px;
+				height: 80px;
+				cursor: pointer;
+				position: absolute;
+				border-radius: 10px;
+			}
+
+			.level1
+			{
+				margin-top: 40px;
+			}
+
+			.level2
+			{
+				margin-top: 30px;
+			}
+
+			.level3
+			{
+				margin-top: 20px;
+			}
+
+			.level4
+			{
+				margin-top: 10px;
+			}
+
+			.level5
+			{
+				margin-top: 0px;
+			}
+
+			.tile1
+			{
+				background-color: rgb(200, 200, 0);
+			}
+
+			.tile2
+			{
+				background-color: rgb(0, 0, 200);
+			}
+
+			.tile3
+			{
+				background-color: rgb(0, 100, 0);
+			}
+
+			.tile4
+			{
+				background-color: rgb(100, 0, 0);
+			}
+
+			.tile5
+			{
+				background-color: rgb(200, 100, 200);
 			}
 		</style>
 
@@ -39,43 +99,51 @@
 		<div id="gameContainer">
 			<div id="boardContainer">
 				<div id="row4" class="row">
-					<div id="col0" class="col"></div>
-					<div id="col1" class="col"></div>
-					<div id="col2" class="col"></div>
-					<div id="col3" class="col"></div>
-					<div id="col4" class="col"></div>
+					<div id="row4_col0" class="col">
+						<div class="tile tile1 level1">x</div>
+						<div class="tile tile2 level2">x</div>
+						<div class="tile tile3 level3">x</div>
+						<div class="tile tile4 level4">x</div>
+						<div class="tile tile5 level5">x</div>
+					</div>
+					<div id="row4_col1" class="col"></div>
+					<div id="row4_col2" class="col"></div>
+					<div id="row4_col3" class="col"></div>
+					<div id="row4_col4" class="col"></div>
 				</div>
 
 				<div id="row3" class="row">
-					<div id="col0" class="col"></div>
-					<div id="col1" class="col"></div>
-					<div id="col2" class="col"></div>
-					<div id="col3" class="col"></div>
-					<div id="col4" class="col"></div>
+					<div id="row3_col0" class="col">
+
+					</div>
+					<div id="row3_col1" class="col"></div>
+					<div id="row3_col2" class="col"></div>
+					<div id="row3_col3" class="col"></div>
+					<div id="row3_col4" class="col"></div>
 				</div>	
 
 				<div id="row2" class="row">
-					<div id="col0" class="col"></div>
-					<div id="col1" class="col"></div>
-					<div id="col2" class="col"></div>
-					<div id="col3" class="col"></div>
-					<div id="col4" class="col"></div>
+					<div id="row2_col0" class="col"></div>
+					<div id="row2_col1" class="col"></div>
+					<div id="row2_col2" class="col"></div>
+					<div id="row2_col3" class="col"></div>
+					<div id="row2_col4" class="col"></div>
 				</div>	
 
 				<div id="row1" class="row">
-					<div id="col0" class="col"></div>
-					<div id="col1" class="col"></div>
-					<div id="col2" class="col"></div>
-					<div id="col3" class="col"></div>
-					<div id="col4" class="col"></div>
+					<div id="row1_col0" class="col"></div>
+					<div id="row1_col1" class="col"></div>
+					<div id="row1_col2" class="col"></div>
+					<div id="row1_col3" class="col"></div>
+					<div id="row1_col4" class="col"></div>
 				</div>	
 
 				<div id="row0" class="row">
-					<div id="col0" class="col"></div>
-					<div id="col1" class="col"></div>
-					<div id="col2" class="col"></div>
-					<div id="col3" class="col"></div>
-					<div id="col4" class="col"></div>
+					<div id="row0_col0" class="col"></div>
+					<div id="row0_col1" class="col"></div>
+					<div id="row0_col2" class="col"></div>
+					<div id="row0_col3" class="col"></div>
+					<div id="row0_col4" class="col"></div>
 				</div>					
 			</div>
 
