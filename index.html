@@ -43,15 +43,30 @@
 			#trickContainer
 			{
 				width: 200px;
-				height: 200px;
+				height: 50px;
 				margin: 0 auto 0 auto;
 			}
 
 			#trayContainer
 			{
 				width: 200px;
-				height: 200px;
+				height: 100px;
 				margin: 0 auto 0 auto;
+				margin-bottom: 1em;
+			}
+
+			#scoreContainer
+			{
+				width: 200px;
+				margin: 0 auto 0 auto;
+				margin-bottom: 1em;
+			}
+
+			.containerOutline
+			{
+				border-radius:  20px;
+				border:  3px solid rgba(255, 0, 0, 0.5);
+				padding: 1em;				
 			}
 
 			.middlePanel .row
@@ -202,15 +217,8 @@
 	<body>
 		<div id="cnyApp">
 			<div class="sidePanel">
-				<div id="displayContainer">
+				<div id="displayContainer" class="containerOutline">
 					<h1>GOAT TRIO FORTUNE GAME</h1>
-					<h2>SCORE</h2>
-					<p>00000</p>
-
-
-					<h2>TIMER</h2>
-					<p>00</p>
-
 					<h2>INSTRUCTIONS</h2>
 					<p>xxx</p>
 				</div>
@@ -269,7 +277,16 @@
 			</div>
 
 			<div class="sidePanel">
-				<div id="trayContainer">
+				<div id="scoreContainer" class="containerOutline">
+					<h2>SCORE</h2>
+					<p>00000</p>
+
+
+					<h2>TIMER</h2>
+					<p>00</p>
+				</div>
+
+				<div id="trayContainer" class="containerOutline">
 					<div class="row">
 						<div class="col"></div>
 						<div class="col"></div>
@@ -284,7 +301,7 @@
 					</div>
 				</div>
 
-				<div id="trickContainer">
+				<div id="trickContainer" class="containerOutline">
 					<div class="row">
 						<div class="col"></div>
 						<div class="col"></div>
