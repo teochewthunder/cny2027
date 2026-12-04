@@ -92,16 +92,19 @@
 
 			.sidePanel .row
 			{
-				width: 100%;
+				width: 200px;
 				height: 50px;
+				margin: 0 auto 0 auto;
 			}
 
 			.sidePanel .col
 			{
-				width: 40px;
-				height: 40px;
+				width: 36px;
+				height: 36px;
 				float: left;
 				padding: 5px;
+				outline: 1px solid rgba(255, 0, 0, 0.5);
+				margin: 2px;
 			}
 
 			.sidePanel .tile
@@ -112,34 +115,27 @@
 				border-radius: 10px;
 			}
 
+			.level0
+			{
+				margin-top: 20px;
+				outline: 1px solid rgb(0, 0, 0);
+			}
+
 			.level1
 			{
-				margin-top: 40px;
-				outline: 1px solid rgb(0, 0, 0);
+				margin-top: 10px;
+				outline: 2px solid rgb(50, 50, 50);
 			}
 
 			.level2
 			{
-				margin-top: 30px;
-				outline: 2px solid rgb(50, 50, 50);
-			}
-
-			.level3
-			{
-				margin-top: 20px;
+				margin-top: 0px;
 				outline: 3px solid rgb(100, 100, 100);
 			}
 
-			.level4
+			.tile0
 			{
-				margin-top: 10px;
-				outline: 3px solid rgb(150, 150, 150);
-			}
-
-			.level5
-			{
-				margin-top: 0px;
-				outline: 4px solid rgb(200, 200, 200);
+				background-color: rgb(200, 100, 200);
 			}
 
 			.tile1
@@ -161,12 +157,9 @@
 			{
 				background-color: rgb(100, 0, 0);
 			}
-
-			.tile5
-			{
-				background-color: rgb(200, 100, 200);
-			}
 		</style>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
 
 		<script>
 			var app = new Vue
@@ -179,13 +172,53 @@
 						seconds: 100,
 						btnText: "RESET",
 						message: "Time elapsed",
-						pieces: []
+						matrix: []
 					},
 					methods:
 					{
-						reset: function(delay)
+						reset: function()
 						{
+							let unsorted = [];
+							for (let i = 0; i < 25; i++)
+							{
+								let tileType = Math.floor(Math.random() * 5);
 
+								for (let j = 0; j < 3; j++)
+								{
+									unsorted.push(tileType);
+								}
+							}
+
+							let temp = [];
+							let row = [];
+
+							for (let i = 0; i < 5; i++)
+							{
+								let col = [];
+
+								for (let j = 0; j < 5; j++)
+								{
+									let stack = 
+									{
+										gateLevel: 0,
+										tiles: []
+									};
+
+									for (let k = 0; k < 3; k++)
+									{
+										let randomIndex = Math.floor(Math.random() * unsorted.length);
+										stack.tiles.push(unsorted[randomIndex]);
+										unsorted.splice(randomIndex, 1);
+									}
+
+									col.push(stack);
+								}
+
+								row.push(col);
+							}
+
+							temp.push(row);
+							this.matrix = temp;
 						},
 						startTimer: function(delay)
 						{
@@ -202,13 +235,11 @@
 					},
 					created: function()
 					{
-						this.reset(5000);
+						this.reset();
 					}
 				}
 			);
 		</script>
-
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
 	</head>
 
 	<body>
@@ -225,51 +256,15 @@
 				<div id="boardContainer">
 					<div id="row4" class="row">
 						<div id="row4_col0" class="col">
-							<div class="tile tile1 level1">x</div>
-							<div class="tile tile2 level2">x</div>
-							<div class="tile tile3 level3">x</div>
-							<div class="tile tile4 level4">x</div>
-							<div class="tile tile5 level5">x</div>
+							<div class="tile tile1 level0">x</div>
+							<div class="tile tile2 level1">x</div>
+							<div class="tile tile3 level2">x</div>
 						</div>
 						<div id="row4_col1" class="col"></div>
 						<div id="row4_col2" class="col"></div>
 						<div id="row4_col3" class="col"></div>
 						<div id="row4_col4" class="col"></div>
-					</div>
-
-					<div id="row3" class="row">
-						<div id="row3_col0" class="col">
-
-						</div>
-						<div id="row3_col1" class="col"></div>
-						<div id="row3_col2" class="col"></div>
-						<div id="row3_col3" class="col"></div>
-						<div id="row3_col4" class="col"></div>
-					</div>	
-
-					<div id="row2" class="row">
-						<div id="row2_col0" class="col"></div>
-						<div id="row2_col1" class="col"></div>
-						<div id="row2_col2" class="col"></div>
-						<div id="row2_col3" class="col"></div>
-						<div id="row2_col4" class="col"></div>
-					</div>	
-
-					<div id="row1" class="row">
-						<div id="row1_col0" class="col"></div>
-						<div id="row1_col1" class="col"></div>
-						<div id="row1_col2" class="col"></div>
-						<div id="row1_col3" class="col"></div>
-						<div id="row1_col4" class="col"></div>
-					</div>	
-
-					<div id="row0" class="row">
-						<div id="row0_col0" class="col"></div>
-						<div id="row0_col1" class="col"></div>
-						<div id="row0_col2" class="col"></div>
-						<div id="row0_col3" class="col"></div>
-						<div id="row0_col4" class="col"></div>
-					</div>					
+					</div>				
 				</div>
 			</div>
 
