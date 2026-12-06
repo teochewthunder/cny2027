@@ -160,86 +160,6 @@
 		</style>
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
-
-		<script>
-			var app = new Vue
-			(
-				{
-					el: "#cnyApp",
-					data:
-					{
-						timer: undefined,
-						seconds: 100,
-						btnText: "RESET",
-						message: "Time elapsed",
-						matrix: []
-					},
-					methods:
-					{
-						reset: function()
-						{
-							let unsorted = [];
-							for (let i = 0; i < 25; i++)
-							{
-								let tileType = Math.floor(Math.random() * 5);
-
-								for (let j = 0; j < 3; j++)
-								{
-									unsorted.push(tileType);
-								}
-							}
-
-							let temp = [];
-							let row = [];
-
-							for (let i = 0; i < 5; i++)
-							{
-								let col = [];
-
-								for (let j = 0; j < 5; j++)
-								{
-									let stack = 
-									{
-										gateLevel: 0,
-										tiles: []
-									};
-
-									for (let k = 0; k < 3; k++)
-									{
-										let randomIndex = Math.floor(Math.random() * unsorted.length);
-										stack.tiles.push(unsorted[randomIndex]);
-										unsorted.splice(randomIndex, 1);
-									}
-
-									col.push(stack);
-								}
-
-								row.push(col);
-							}
-
-							temp.push(row);
-							this.matrix = temp;
-						},
-						startTimer: function(delay)
-						{
-							if (this.timer == undefined)
-							{
-
-							}
-						},
-						stopTimer: function()
-						{
-							clearInterval(this.timer);
-							this.timer = undefined;
-						}
-					},
-					created: function()
-					{
-						this.reset();
-					}
-				}
-			);
-		</script>
 	</head>
 
 	<body>
@@ -254,23 +174,25 @@
 
 			<div class="middlePanel">
 				<div id="boardContainer">
-<div v-for="(row, rowIndex) in matrix" :key="rowIndex" class="row">
-  
-  <!-- 2. Loop through Columns in each row -->
-  <div v-for="(col, colIndex) in row" :key="colIndex" class="col">
+  <!-- Loop 1: Rows (using matrix[0] due to temp.push(row)) -->
+  <div v-for="row in matrix[0]" track-by="$index" class="row">
     
-    <!-- 3. Loop through col.tiles for the stacked tiles -->
-    <div 
-      v-for="(tileNumber, levelIndex) in col.tiles" 
-      :key="levelIndex" 
-      :class="['tile', `tile${tileNumber}`, `level${levelIndex}`]"
-    >
-      x
+    <!-- Loop 2: Columns -->
+    <div v-for="col in row" track-by="$index" class="col">
+      
+      <!-- Loop 3: Stacked Tiles ($index here refers to the tile's level) -->
+      <div 
+        v-for="tileNumber in col.tiles" 
+        track-by="$index" 
+        class="tile"
+        :class="['tile' + tileNumber, 'level' + $index]"
+      >
+        x
+      </div>
+
     </div>
 
   </div>
-
-</div>	
 				</div>
 			</div>
 
@@ -310,4 +232,84 @@
 			</div>
 		</div>
 	</body>
+
+	<script>
+		var app = new Vue
+		(
+			{
+				el: "#cnyApp",
+				data:
+				{
+					timer: undefined,
+					seconds: 100,
+					btnText: "RESET",
+					message: "Time elapsed",
+					matrix: []
+				},
+				methods:
+				{
+					reset: function()
+					{
+						let unsorted = [];
+						for (let i = 0; i < 25; i++)
+						{
+							let tileType = Math.floor(Math.random() * 5);
+
+							for (let j = 0; j < 3; j++)
+							{
+								unsorted.push(tileType);
+							}
+						}
+
+						let temp = [];
+						let row = [];
+
+						for (let i = 0; i < 5; i++)
+						{
+							let col = [];
+
+							for (let j = 0; j < 5; j++)
+							{
+								let stack = 
+								{
+									gateLevel: 0,
+									tiles: []
+								};
+
+								for (let k = 0; k < 3; k++)
+								{
+									let randomIndex = Math.floor(Math.random() * unsorted.length);
+									stack.tiles.push(unsorted[randomIndex]);
+									unsorted.splice(randomIndex, 1);
+								}
+
+								col.push(stack);
+							}
+
+							row.push(col);
+						}
+
+						temp.push(row);
+						this.matrix = temp;
+					},
+					startTimer: function(delay)
+					{
+						if (this.timer == undefined)
+						{
+
+						}
+					},
+					stopTimer: function()
+					{
+						clearInterval(this.timer);
+						this.timer = undefined;
+					}
+				},
+				created: function()
+				{
+					this.reset();
+				}
+			}
+		);
+	</script>
 </html>
