@@ -254,17 +254,23 @@
 
 			<div class="middlePanel">
 				<div id="boardContainer">
-					<div id="row4" class="row">
-						<div id="row4_col0" class="col">
-							<div class="tile tile1 level0">x</div>
-							<div class="tile tile2 level1">x</div>
-							<div class="tile tile3 level2">x</div>
-						</div>
-						<div id="row4_col1" class="col"></div>
-						<div id="row4_col2" class="col"></div>
-						<div id="row4_col3" class="col"></div>
-						<div id="row4_col4" class="col"></div>
-					</div>				
+<div v-for="(row, rowIndex) in matrix" :key="rowIndex" class="row">
+  
+  <!-- 2. Loop through Columns in each row -->
+  <div v-for="(col, colIndex) in row" :key="colIndex" class="col">
+    
+    <!-- 3. Loop through col.tiles for the stacked tiles -->
+    <div 
+      v-for="(tileNumber, levelIndex) in col.tiles" 
+      :key="levelIndex" 
+      :class="['tile', `tile${tileNumber}`, `level${levelIndex}`]"
+    >
+      x
+    </div>
+
+  </div>
+
+</div>	
 				</div>
 			</div>
 
