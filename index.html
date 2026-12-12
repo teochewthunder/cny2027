@@ -149,56 +149,63 @@
 			{
 				margin-top: 0px;
 				outline: 2px solid rgb(100, 100, 100);
-			}			
+			}	
+
+			.tile
+			{
+				background-size: cover;
+				background-repeat: no-repeat;
+				background-position: center center;
+			}		
 
 			.tile0
 			{
-				background-color: rgb(200, 100, 200);
+				background-image: url(yang00.jpg);
 			}
 
 			.tile1
 			{
-				background-color: rgb(200, 200, 0);
+				background-image: url(yang01.jpg);
 			}
 
 			.tile2
 			{
-				background-color: rgb(0, 0, 200);
+				background-image: url(yang02.jpg);
 			}
 
 			.tile3
 			{
-				background-color: rgb(0, 100, 0);
+				background-image: url(yang03.jpg);
 			}
 
 			.tile4
 			{
-				background-color: rgb(100, 0, 0);
+				background-image: url(yang04.jpg);
 			}
 
 			.tile5
 			{
-				background-color: rgb(100, 100, 200);
+				background-image: url(yang05.jpg);
 			}
 
 			.tile6
 			{
-				background-color: rgb(200, 50, 100);
+				background-image: url(yang06.jpg);
 			}
 
 			.tile7
 			{
-				background-color: rgb(100, 0, 100);
+				background-image: url(yang07.jpg);
 			}
 
 			.tile8
 			{
-				background-color: rgb(50, 200, 50);
+				background-image: url(yang08.jpg);
 			}
 
 			.tile9
 			{
-				background-color: rgb(0, 50, 200);
+				background-image: url(yang09.jpg);
 			}
 		</style>
 
@@ -287,7 +294,9 @@
 					seconds: 100,
 					btnText: "RESET",
 					message: "Time elapsed",
-					matrix: []
+					matrix: [],
+					tray: [],
+					hacks: []
 				},
 				methods:
 				{
