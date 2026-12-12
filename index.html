@@ -117,21 +117,39 @@
 
 			.level0
 			{
-				margin-top: 20px;
-				outline: 1px solid rgb(0, 0, 0);
+				margin-top: 25px;
+				outline: 2px solid rgb(0, 0, 0);
 			}
 
 			.level1
 			{
-				margin-top: 10px;
+				margin-top: 20px;
 				outline: 2px solid rgb(50, 50, 50);
 			}
 
 			.level2
 			{
-				margin-top: 0px;
-				outline: 3px solid rgb(100, 100, 100);
+				margin-top: 15px;
+				outline: 2px solid rgb(60, 60, 60);
 			}
+
+			.level3
+			{
+				margin-top: 10px;
+				outline: 2px solid rgb(70, 70, 70);
+			}
+
+			.level4
+			{
+				margin-top: 5px;
+				outline: 2px solid rgb(80, 80, 80);
+			}
+
+			.level5
+			{
+				margin-top: 0px;
+				outline: 2px solid rgb(100, 100, 100);
+			}			
 
 			.tile0
 			{
@@ -157,6 +175,31 @@
 			{
 				background-color: rgb(100, 0, 0);
 			}
+
+			.tile5
+			{
+				background-color: rgb(100, 100, 200);
+			}
+
+			.tile6
+			{
+				background-color: rgb(200, 50, 100);
+			}
+
+			.tile7
+			{
+				background-color: rgb(100, 0, 100);
+			}
+
+			.tile8
+			{
+				background-color: rgb(50, 200, 50);
+			}
+
+			.tile9
+			{
+				background-color: rgb(0, 50, 200);
+			}
 		</style>
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
@@ -174,25 +217,25 @@
 
 			<div class="middlePanel">
 				<div id="boardContainer">
-  <!-- Loop 1: Rows (using matrix[0] due to temp.push(row)) -->
-  <div v-for="row in matrix[0]" track-by="$index" class="row">
-    
-    <!-- Loop 2: Columns -->
-    <div v-for="col in row" track-by="$index" class="col">
-      
-      <!-- Loop 3: Stacked Tiles ($index here refers to the tile's level) -->
-      <div 
-        v-for="tileNumber in col.tiles" 
-        track-by="$index" 
-        class="tile"
-        :class="['tile' + tileNumber, 'level' + $index]"
-      >
-        x
-      </div>
+					<!-- Loop 1: Rows (using matrix[0] due to temp.push(row)) -->
+					<div v-for="row in matrix[0]" track-by="$index" class="row">
 
-    </div>
+					<!-- Loop 2: Columns -->
+					<div v-for="col in row" track-by="$index" class="col">
 
-  </div>
+					<!-- Loop 3: Stacked Tiles ($index here refers to the tile's level) -->
+					<div 
+					v-for="tileNumber in col.tiles" 
+					track-by="$index" 
+					class="tile"
+					:class="['tile' + tileNumber, 'level' + $index]"
+					>
+
+					</div>
+
+					</div>
+
+					</div>
 				</div>
 			</div>
 
@@ -253,9 +296,9 @@
 						let unsorted = [];
 						for (let i = 0; i < 25; i++)
 						{
-							let tileType = Math.floor(Math.random() * 5);
+							let tileType = Math.floor(Math.random() * 10);
 
-							for (let j = 0; j < 3; j++)
+							for (let j = 0; j < 6; j++)
 							{
 								unsorted.push(tileType);
 							}
@@ -276,7 +319,7 @@
 									tiles: []
 								};
 
-								for (let k = 0; k < 3; k++)
+								for (let k = 0; k < 6; k++)
 								{
 									let randomIndex = Math.floor(Math.random() * unsorted.length);
 									stack.tiles.push(unsorted[randomIndex]);
