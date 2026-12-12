@@ -99,10 +99,10 @@
 
 			.sidePanel .col
 			{
-				width: 36px;
-				height: 36px;
+				width: 40px;
+				height: 40px;
 				float: left;
-				padding: 5px;
+				padding: 2px;
 				outline: 1px solid rgba(255, 0, 0, 0.5);
 				margin: 2px;
 			}
@@ -110,9 +110,9 @@
 			.sidePanel .tile
 			{
 				width: 40px;
-				height: 4px;
+				height: 40px;
 				cursor: pointer;
-				border-radius: 10px;
+				border-radius: 2px;
 			}
 
 			.level0
@@ -258,16 +258,32 @@
 
 				<div id="trayContainer" class="containerOutline">
 					<div class="row">
-						<div class="col"></div>
-						<div class="col"></div>
-						<div class="col"></div>
-						<div class="col"></div>
+						<div class="col">
+							<div v-if="tray[0] !== undefined" class="tile" :class="'tile' + tray[0]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tray[1] !== undefined" class="tile" :class="'tile' + tray[1]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tray[2] !== undefined" class="tile" :class="'tile' + tray[2]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tray[3] !== undefined" class="tile" :class="'tile' + tray[3]"></div>
+						</div>
 					</div>
 					<div class="row">
-						<div class="col"></div>
-						<div class="col"></div>
-						<div class="col"></div>
-						<div class="col"></div>
+						<div class="col">
+							<div v-if="tray[4] !== undefined" class="tile" :class="'tile' + tray[4]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tray[5] !== undefined" class="tile" :class="'tile' + tray[5]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tray[6] !== undefined" class="tile" :class="'tile' + tray[6]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tray[7] !== undefined" class="tile" :class="'tile' + tray[7]"></div>
+						</div>
 					</div>
 				</div>
 
@@ -296,7 +312,7 @@
 					message: "Time elapsed",
 					matrix: [],
 					tray: [],
-					hacks: []
+					tricks: []
 				},
 				methods:
 				{
