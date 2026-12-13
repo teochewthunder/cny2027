@@ -66,6 +66,14 @@
 				padding: 1em;				
 			}
 
+			.tile
+			{
+				display: none;
+				background-size: cover;
+				background-repeat: no-repeat;
+				background-position: center center;
+			}	
+
 			.middlePanel .row
 			{
 				width: 100%;
@@ -109,6 +117,7 @@
 
 			.sidePanel .tile
 			{
+				display: block;
 				width: 40px;
 				height: 40px;
 				cursor: pointer;
@@ -149,62 +158,65 @@
 			{
 				margin-top: 0px;
 				outline: 2px solid rgb(100, 100, 100);
-			}	
-
-			.tile
-			{
-				background-size: cover;
-				background-repeat: no-repeat;
-				background-position: center center;
 			}		
 
 			.tile0
 			{
+				display: block;
 				background-image: url(yang00.jpg);
 			}
 
 			.tile1
 			{
+				display: block;
 				background-image: url(yang01.jpg);
 			}
 
 			.tile2
 			{
+				display: block;
 				background-image: url(yang02.jpg);
 			}
 
 			.tile3
 			{
+				display: block;
 				background-image: url(yang03.jpg);
 			}
 
 			.tile4
 			{
+				display: block;
 				background-image: url(yang04.jpg);
 			}
 
 			.tile5
 			{
+				display: block;
 				background-image: url(yang05.jpg);
 			}
 
 			.tile6
 			{
+				display: block;
 				background-image: url(yang06.jpg);
 			}
 
 			.tile7
 			{
+				display: block;
 				background-image: url(yang07.jpg);
 			}
 
 			.tile8
 			{
+				display: block;
 				background-image: url(yang08.jpg);
 			}
 
 			.tile9
 			{
+				display: block;
 				background-image: url(yang09.jpg);
 			}
 		</style>
@@ -225,22 +237,17 @@
 			<div class="middlePanel">
 				<div id="boardContainer">
 					<!-- Loop 1: Rows (using matrix[0] due to temp.push(row)) -->
-					<div v-for="row in matrix[0]" track-by="$index" class="row">
+					<div v-for="row in matrix" track-by="$index" class="row">
 
-					<!-- Loop 2: Columns -->
-					<div v-for="col in row" track-by="$index" class="col">
+						<!-- Loop 2: Columns -->
+						<div v-for="col in row" track-by="$index" class="col">
 
-					<!-- Loop 3: Stacked Tiles ($index here refers to the tile's level) -->
-					<div 
-					v-for="tileNumber in col.tiles" 
-					track-by="$index" 
-					class="tile"
-					:class="['tile' + tileNumber, 'level' + $index]"
-					>
+							<!-- Loop 3: Stacked Tiles ($index here refers to the tile's level) -->
+							<div  v-for="tile in col"  track-by="$index"  class="tile" :class="[tile !== '' ? 'tile' + tile : '', 'level' + $index]" v-on:click="placeTileInTray($parent.$parent.$index, $parent.$index)">
 
-					</div>
+							</div>
 
-					</div>
+						</div>
 
 					</div>
 				</div>
@@ -249,11 +256,11 @@
 			<div class="sidePanel">
 				<div id="scoreContainer" class="containerOutline">
 					<h2>SCORE</h2>
-					<p>00000</p>
+					<p>{{ score }}</p>
 
 
 					<h2>TIMER</h2>
-					<p>00</p>
+					<p>{{ seconds }}</p>
 				</div>
 
 				<div id="trayContainer" class="containerOutline">
@@ -289,10 +296,18 @@
 
 				<div id="trickContainer" class="containerOutline">
 					<div class="row">
-						<div class="col"></div>
-						<div class="col"></div>
-						<div class="col"></div>
-						<div class="col"></div>
+						<div class="col">
+							<div v-if="tricks[0] !== undefined" class="trick" :class="'trick' + tricks[0]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tricks[1] !== undefined" class="trick" :class="'trick' + tricks[1]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tricks[2] !== undefined" class="trick" :class="'trick' + tricks[2]"></div>
+						</div>
+						<div class="col">
+							<div v-if="tricks[3] !== undefined" class="trick" :class="'trick' + tricks[3]"></div>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -330,35 +345,54 @@
 						}
 
 						let temp = [];
-						let row = [];
 
 						for (let i = 0; i < 5; i++)
 						{
-							let col = [];
-
+							let row = [];
+							
 							for (let j = 0; j < 5; j++)
 							{
-								let stack = 
-								{
-									gateLevel: 0,
-									tiles: []
-								};
+								let col = [];
 
 								for (let k = 0; k < 6; k++)
 								{
 									let randomIndex = Math.floor(Math.random() * unsorted.length);
-									stack.tiles.push(unsorted[randomIndex]);
+									col.push(unsorted[randomIndex]);
 									unsorted.splice(randomIndex, 1);
 								}
 
-								col.push(stack);
+								row.push(col);
 							}
+							
+							temp.push(row);
+						}
+						
+						this.matrix = temp;
 
-							row.push(col);
+						return;
+					},
+					placeTileInTray: function(row, col)
+					{
+						if (this.tray.length === 8) return;
+
+						let maxLevel = this.getMaxLevel(row, col);
+						if (maxLevel === -1) return;
+
+						let tile = this.matrix[row][col][maxLevel];
+						this.matrix[row][col].$set(maxLevel, "");
+						this.tray.push(tile);
+
+						return;
+					},
+					getMaxLevel: function(row, col)
+					{
+						let level = -1;
+						for (let i = this.matrix[row][col].length - 1; i >=0; i--)
+						{
+							if (this.matrix[row][col][i] != "") return i;
 						}
 
-						temp.push(row);
-						this.matrix = temp;
+						return level;
 					},
 					startTimer: function(delay)
 					{
