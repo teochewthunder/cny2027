@@ -381,6 +381,7 @@
 						let tile = this.matrix[row][col][maxLevel];
 						this.matrix[row][col].$set(maxLevel, "");
 						this.tray.push(tile);
+						this.eliminateTriosInTray();
 
 						return;
 					},
@@ -393,6 +394,23 @@
 						}
 
 						return level;
+					},
+					eliminateTriosInTray: function()
+					{
+						let found = -1;
+
+						for (let i = 0; i < 10; i++)
+						{
+							let arr = this.tray.filter((x) => return x === i);
+							if (arr.length === 3) 
+							{
+								found = i;
+								break;
+							}
+						}
+
+						this.tray = this.tray.filter((x) => return x !== i);
+						this.score += 300;
 					},
 					startTimer: function(delay)
 					{
