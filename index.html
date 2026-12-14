@@ -323,6 +323,7 @@
 				{
 					timer: undefined,
 					seconds: 100,
+					score: 0,
 					btnText: "RESET",
 					message: "Time elapsed",
 					matrix: [],
@@ -409,8 +410,11 @@
 							}
 						}
 
-						this.tray = this.tray.filter((x) => { return x !== i });
-						this.score += 300;
+						if (found > -1)
+						{
+							this.tray = this.tray.filter((x) => { return x !== found });
+							this.score += 300;							
+						}
 
 						return;
 					},
