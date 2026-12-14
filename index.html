@@ -401,7 +401,7 @@
 
 						for (let i = 0; i < 10; i++)
 						{
-							let arr = this.tray.filter((x) => return x === i);
+							let arr = this.tray.filter((x) => { return x === i });
 							if (arr.length === 3) 
 							{
 								found = i;
@@ -409,8 +409,10 @@
 							}
 						}
 
-						this.tray = this.tray.filter((x) => return x !== i);
+						this.tray = this.tray.filter((x) => { return x !== i });
 						this.score += 300;
+
+						return;
 					},
 					startTimer: function(delay)
 					{
