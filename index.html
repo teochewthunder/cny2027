@@ -230,7 +230,10 @@
 				<div id="displayContainer" class="containerOutline">
 					<h1>GOAT TRIO FORTUNE GAME</h1>
 					<h2>INSTRUCTIONS</h2>
-					<p>xxx</p>
+					<p>
+						<button v-if="timer === undefined" v-on:click="reset()">BEGIN</button>
+						<button v-if="timer !== undefined" v-on:click="stopTimer()">END</button>
+					</p>
 				</div>
 			</div>
 
@@ -324,8 +327,6 @@
 					timer: undefined,
 					seconds: 100,
 					score: 0,
-					btnText: "RESET",
-					message: "Time elapsed",
 					matrix: [],
 					tray: [],
 					tricks: []
@@ -334,6 +335,9 @@
 				{
 					reset: function()
 					{
+						this.score = 0;
+						this.seconds = 100;
+
 						let unsorted = [];
 						for (let i = 0; i < 25; i++)
 						{
@@ -369,12 +373,14 @@
 						}
 						
 						this.matrix = temp;
+						this.startTimer();
 
 						return;
 					},
 					placeTileInTray: function(row, col)
 					{
 						if (this.tray.length === 8) return;
+						if (this.timer === undefined) return;
 
 						let maxLevel = this.getMaxLevel(row, col);
 						if (maxLevel === -1) return;
@@ -389,9 +395,11 @@
 					getMaxLevel: function(row, col)
 					{
 						let level = -1;
+						if (this.matrix[row][col].length === 0) return level;
+
 						for (let i = this.matrix[row][col].length - 1; i >=0; i--)
 						{
-							if (this.matrix[row][col][i] != "") return i;
+							if (this.matrix[row][col][i] !== "") return i;
 						}
 
 						return level;
@@ -418,17 +426,36 @@
 
 						return;
 					},
-					startTimer: function(delay)
+					startTimer: function()
 					{
-						if (this.timer == undefined)
+						if (this.timer === undefined)
 						{
-
+							this.timer = setInterval(() => { this.decrementSeconds(); }, 1000);
 						}
+
+						return;
 					},
 					stopTimer: function()
 					{
 						clearInterval(this.timer);
 						this.timer = undefined;
+
+						return;
+					},
+					decrementSeconds: function()
+					{
+						if (this.seconds === 0) 
+						{
+							this.stopTImer();
+
+							//game over sequence
+						}
+						else
+						{
+							this.seconds --;
+						}
+
+						return;
 					}
 				},
 				created: function()
