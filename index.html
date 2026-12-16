@@ -8,7 +8,7 @@
 
 			body
 			{
-				font-family: sans-serif;
+				font-family: Verdana;
 				font-size: 16px;
 				text-align: center;
 				background-color: rgb(255, 200, 255);
@@ -28,8 +28,8 @@
 
 			#boardContainer
 			{
-				width: 500px;
-				height: 500px;
+				width: 300px;
+				height: 300px;
 				margin: 0 auto 0 auto;
 			}
 
@@ -219,6 +219,18 @@
 				display: block;
 				background-image: url(yang09.jpg);
 			}
+
+			button
+			{
+				width: 5em;
+				height: 2em;
+				font-weight: bold;
+				font-size: 2em;
+				color: rgb(200, 200, 0);
+				background-color: rgb(200, 0, 0);
+				border-radius: 10px;
+				border: none;
+			}
 		</style>
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.18/vue.min.js"></script>
@@ -258,12 +270,12 @@
 
 			<div class="sidePanel">
 				<div id="scoreContainer" class="containerOutline">
-					<h2>SCORE</h2>
-					<p>{{ score }}</p>
+					<p>SCORE</p>
+					<h2>{{ score }}</h2>
 
 
-					<h2>TIMER</h2>
-					<p>{{ seconds }}</p>
+					<p>TIMER</p>
+					<h2>{{ seconds }}</h2>
 				</div>
 
 				<div id="trayContainer" class="containerOutline">
@@ -329,7 +341,8 @@
 					score: 0,
 					matrix: [],
 					tray: [],
-					tricks: []
+					tricks: [],
+					trios: 18
 				},
 				methods:
 				{
@@ -337,9 +350,11 @@
 					{
 						this.score = 0;
 						this.seconds = 100;
+						this.tray = [];
+						this.trios = 18;
 
 						let unsorted = [];
-						for (let i = 0; i < 25; i++)
+						for (let i = 0; i < 9; i++)
 						{
 							let tileType = Math.floor(Math.random() * 10);
 
@@ -351,11 +366,11 @@
 
 						let temp = [];
 
-						for (let i = 0; i < 5; i++)
+						for (let i = 0; i < 3; i++)
 						{
 							let row = [];
 							
-							for (let j = 0; j < 5; j++)
+							for (let j = 0; j < 3; j++)
 							{
 								let col = [];
 
@@ -380,7 +395,7 @@
 					placeTileInTray: function(row, col)
 					{
 						if (this.tray.length === 8) return;
-						if (this.timer === undefined) return;
+						if (!this.timer) return;
 
 						let maxLevel = this.getMaxLevel(row, col);
 						if (maxLevel === -1) return;
@@ -421,7 +436,13 @@
 						if (found > -1)
 						{
 							this.tray = this.tray.filter((x) => { return x !== found });
-							this.score += 300;							
+							this.score += 300;	
+							this.trios --;	
+							if (this.trios === 0)	
+							{
+								this.score += 10 * this.seconds;
+								this.stopTimer();
+							}				
 						}
 
 						return;
@@ -446,7 +467,7 @@
 					{
 						if (this.seconds === 0) 
 						{
-							this.stopTImer();
+							this.stopTimer();
 
 							//game over sequence
 						}
@@ -456,7 +477,31 @@
 						}
 
 						return;
-					}
+					},
+					reshuffleMatrix: function()
+					{
+						
+
+						return;
+					},
+					clearTray: function()
+					{
+						
+
+						return;
+					},
+					clearRandomTrio: function()
+					{
+						
+
+						return;
+					},
+					extraTime: function()
+					{
+						
+
+						return;
+					},
 				},
 				created: function()
 				{
