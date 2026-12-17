@@ -486,9 +486,40 @@
 					},
 					clearTray: function()
 					{
-						
+						for (let i = 0; i < this.tray.length; i++)
+						{							
+							this.returntoMatrix(this.tray.length[i]);
+						}
+
+						this.tray = [];
 
 						return;
+					},
+					returntoMatrix: function(tile)
+					{
+						//first try random
+						let row = Math.floor(Math.random() * 3);
+						let col = Math.floor(Math.random() * 3);
+						let maxLevel = this.getMaxLevel(row, col);
+						if (maxLevel < 6) 
+						{
+							this.matrix[row][col].$set(maxLevel, tile);
+							return;
+						}
+
+						//then try in order
+						for (let i = 0; i < 3; i++)
+						{							
+							for (let j = 0; j < 3; j++)
+							{
+								let maxLevel = this.getMaxLevel(i, j); 
+								if (maxLevel < 6) 
+								{
+									this.matrix[row][col].$set(maxLevel, tile);
+									return;
+								}
+							}							
+						}
 					},
 					clearRandomTrio: function()
 					{
@@ -498,7 +529,7 @@
 					},
 					extraTime: function()
 					{
-						
+						this.seconds += 50;
 
 						return;
 					},
