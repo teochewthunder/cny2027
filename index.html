@@ -481,7 +481,15 @@
 					},
 					useTrick: function(index)
 					{
+						if (!this.timer) return;
+						
 						let trick = this.tricks[index];
+
+						if (trick === "ct") 
+						{
+							if (this.tray.length === 0) return;
+							this.clearTray();
+						}
 
 						if (trick === "et") 
 						{
@@ -501,7 +509,7 @@
 					{
 						for (let i = 0; i < this.tray.length; i++)
 						{							
-							this.returntoMatrix(this.tray.length[i]);
+							this.returntoMatrix(this.tray[i]);
 						}
 
 						this.tray = [];
@@ -514,9 +522,9 @@
 						let row = Math.floor(Math.random() * 3);
 						let col = Math.floor(Math.random() * 3);
 						let maxLevel = this.getMaxLevel(row, col);
-						if (maxLevel < 6) 
+						if (maxLevel < 5) 
 						{
-							this.matrix[row][col].$set(maxLevel, tile);
+							this.matrix[row][col].$set(maxLevel  + 1, tile);
 							return;
 						}
 
@@ -526,9 +534,9 @@
 							for (let j = 0; j < 3; j++)
 							{
 								let maxLevel = this.getMaxLevel(i, j); 
-								if (maxLevel < 6) 
+								if (maxLevel < 5) 
 								{
-									this.matrix[row][col].$set(maxLevel, tile);
+									this.matrix[row][col].$set(maxLevel  + 1, tile);
 									return;
 								}
 							}							
