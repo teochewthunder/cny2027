@@ -312,16 +312,17 @@
 				<div id="trickContainer" class="containerOutline">
 					<div class="row">
 						<div class="col">
-							<div v-if="tricks[0] !== undefined" class="trick" :class="'trick' + tricks[0]"></div>
+							<div v-if="tricks[0] !== undefined" class="trick" :class="'trick' + tricks[0]" v-on:click="useTrick(0)">{{tricks[0]}}</div>
 						</div>
 						<div class="col">
-							<div v-if="tricks[1] !== undefined" class="trick" :class="'trick' + tricks[1]"></div>
+							<div v-if="tricks[1] !== undefined" class="trick" :class="'trick' + tricks[1]" v-on:click="useTrick(1)">{{tricks[1]}}</div>
 						</div>
 						<div class="col">
-							<div v-if="tricks[2] !== undefined" class="trick" :class="'trick' + tricks[2]"></div>
+							<div v-if="tricks[2] !== undefined" class="trick" :class="'trick' + tricks[2]" v-on:click="useTrick(2)">{{tricks[2]}}</div>
 						</div>
 						<div class="col">
-							<div v-if="tricks[3] !== undefined" class="trick" :class="'trick' + tricks[3]"></div>
+							<div v-if="tricks[3] !== undefined" class="trick" :class="'trick' + tricks[3]"
+							v-on:click="useTrick(3)">{{tricks[3]}}</div>
 						</div>
 					</div>
 				</div>
@@ -341,7 +342,7 @@
 					score: 0,
 					matrix: [],
 					tray: [],
-					tricks: [],
+					tricks: ["rm", "ct", "rt", "et"],
 					trios: 18
 				},
 				methods:
@@ -476,6 +477,18 @@
 							this.seconds --;
 						}
 
+						return;
+					},
+					useTrick: function(index)
+					{
+						let trick = this.tricks[index];
+
+						if (trick === "et") 
+						{
+							this.extraTime();
+						}
+
+						this.tricks.splice(index, 1);
 						return;
 					},
 					reshuffleMatrix: function()
