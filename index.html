@@ -482,8 +482,14 @@
 					useTrick: function(index)
 					{
 						if (!this.timer) return;
-						
+
 						let trick = this.tricks[index];
+
+						if (trick === "rm") 
+						{
+							this.reshuffleMatrix();
+						}
+
 
 						if (trick === "ct") 
 						{
@@ -501,7 +507,37 @@
 					},
 					reshuffleMatrix: function()
 					{
-						
+						let remainingTiles = [];
+
+						for (let i = 0; i < 3; i++)
+						{							
+							for (let j = 0; j < 3; j++)
+							{
+								for (let k = 0; k < 6; k++)
+								{
+									if (this.matrix[i][j][k] !== "")
+									{
+										remainingTiles.push(this.matrix[i][j][k]);
+									}
+								}
+							}							
+						}
+
+						for (let i = 0; i < 3; i++)
+						{							
+							for (let j = 0; j < 3; j++)
+							{
+								for (let k = 0; k < 6; k++)
+								{
+									if (this.matrix[i][j][k] !== "")
+									{
+										let randomTileIndex = Math.floor(Math.random() * remainingTiles.length);
+										this.matrix[i][j].$set(k, remainingTiles[randomTileIndex]);
+										remainingTiles.splice(randomTileIndex, 1);
+									}
+								}
+							}							
+						}						
 
 						return;
 					},
@@ -536,7 +572,7 @@
 								let maxLevel = this.getMaxLevel(i, j); 
 								if (maxLevel < 5) 
 								{
-									this.matrix[row][col].$set(maxLevel  + 1, tile);
+									this.matrix[i][j].$set(maxLevel  + 1, tile);
 									return;
 								}
 							}							
