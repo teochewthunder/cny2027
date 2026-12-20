@@ -278,8 +278,8 @@
 						<b>Bonus:</b> +10 per second left and +1000 per unused trick if you win.
 					</p>
 					<p>
-						<button v-if="timer === undefined" v-on:click="reset()">BEGIN</button>
-						<button v-if="timer !== undefined" v-on:click="stopTimer()">END</button>
+						<button v-if="timer === undefined" v-on:click="reset(true)">BEGIN</button>
+						<button v-if="timer !== undefined" v-on:click="endGame()">END</button>
 					</p>
 				</div>
 			</div>
@@ -372,7 +372,7 @@
 				},
 				methods:
 				{
-					reset: function()
+					reset: function(startTimer)
 					{
 						this.score = 0;
 						this.seconds = 100;
@@ -415,7 +415,7 @@
 						}
 						
 						this.matrix = temp;
-						this.startTimer();
+						if (startTimer) this.startTimer();
 
 						return;
 					},
@@ -467,11 +467,7 @@
 							this.trios --;	
 							if (this.trios === 0)	
 							{
-								this.score += (10 * this.seconds);
-								this.score += (1000 * this.tricks.length);
-								this.seconds = 0;
-								this.tricks = [];
-								this.stopTimer();
+								this.endGame();
 							}				
 						}
 
@@ -497,9 +493,7 @@
 					{
 						if (this.seconds === 0) 
 						{
-							this.stopTimer();
-
-							//game over sequence
+							this.endGame();
 						}
 						else
 						{
@@ -613,10 +607,18 @@
 
 						return;
 					},
+					endGame: function()
+					{
+						this.score += (10 * this.seconds);
+						this.score += (1000 * this.tricks.length);
+						this.seconds = 0;
+						this.tricks = [];
+						this.stopTimer();
+					}
 				},
 				created: function()
 				{
-					this.reset();
+					this.reset(false);
 				}
 			}
 		);
