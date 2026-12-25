@@ -40,9 +40,21 @@
   - Once this number reaches 0, the game is won.
 
 ## Functions
-- `reset()`:
+- `reset(startTimer)`:
+  - set all variables to default values.
+  - for `matrix`, populate the array with randomly-generated trios.
+  - if `startTimer` is `true`, run `startTimer()`.
 - `placeTileInTray(row, col)`:
+  - if `tray` already has 6 elements, exit early.
+  - `row` and `col` reference the first two dimensions of `matrix`.
+  - run `getMaxLevel()`.
+  - Use the returned value, with `row` and `col`, to get the value within `matrix`.
+  - Replace that value with an emoty string in `matrix`, then push that value into `tray`.
 - `getMaxLevel(row, col)`:
+  - `row` and `col` reference the first two dimensions of `matrix`.
+  - from there, traverse the third dimension from the last element to first.
+  - when encountering a value that is not an empty string, return the index.
+  - if all elements are empty strings, return -1.
 - `eliminateTriosInTray()`:
 - `startTimer()`:
 - `stopTimer()`:
